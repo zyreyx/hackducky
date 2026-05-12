@@ -1,0 +1,35 @@
+REM enter tty, may need to adjust hotkey depending on system
+CTRL ALT F4 
+REM wait for user to login, adjust delay time for more time to login
+DELAY 8000
+REM get sudo cache
+STRING sudo -v  
+ENTER
+REM wait for sudo password, adjust delay time for more time to enter password
+DELAY 3500
+REM install packages 
+STRING sudo pacman -S --needed --noconfirm docker git wget curl python espeak-ng
+ENTER
+DELAY 20000
+STRING sudo systemctl enable docker 
+ENTER
+DELAY 2000
+STRING sudo systemctl start docker
+ENTER
+DELAY 2000
+STRING sudo usermod -aG docker $USER
+ENTER
+REM clone github
+STRING git clone https://github.com/zyreyx/zy-jarvis ~/jarvis
+ENTER
+STRING cd ~/jarvis
+ENTER
+STRING python -m venv .venv 
+ENTER
+STRING source .venv/bin/activate
+ENTER
+STRING pip install -r requirements.txt
+ENTER
+DELAY 60000
+STRING bash ~/jarvis/setup.sh
+ENTER
